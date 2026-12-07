@@ -7,6 +7,7 @@ with sync_playwright() as p:
 
     # START: Open Root Website
     page.goto("https://the-internet.herokuapp.com")
+    
 
     # PAGE 1: Login Page
     page.get_by_role("link", name="Form Authentication").click()
@@ -40,3 +41,35 @@ with sync_playwright() as p:
     print(f"Page 3 complete: Downloaded '{download.suggested_filename}'")
 
     browser.close()
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False, slow_mo=600)
+    context = browser.new_context()
+    page = context.new_page()
+
+    # START: Open Root Website
+    page.goto("https://saucedemo.com")
+
+    # PAGE 1: Login Page
+    page.fill('input[data-test="username"]', "standard_user")
+    page.fill('input[data-test="password"]', "secret_sauce")
+    page.click('input[data-test="login-button"]')
+
+    page.wait_for_selector("text=Products")
+    print("Page 1 complete: Logged in.")
+
+    # PAGE 3: Cart & Checkout Page
+    page.locator('a[data-test="shopping-cart-link"]').click()
+    page.locator('button[data-test="checkout"]').click()
+
+    page.fill('input[data-test="firstName"]', "John")
+    page.fill('input[data-test="lastName"]', "Doe")
+    page.fill('input[data-test="postalCode"]', "12345")
+    page.click('input[data-test="continue"]')
+    page.click('button[data-test="finish"]')
+
+    page.wait_for_selector("text=Thank you for your order!")
+    print("Page 3 complete: Order finished successfully.")
+
+    browser.close()
+
