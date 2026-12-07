@@ -58,11 +58,6 @@ with sync_playwright() as p:
     page.wait_for_selector("text=Products")
     print("Page 1 complete: Logged in.")
 
-    # PAGE 2: Inventory Page (Dropdown & Add to Cart)
-    page.locator('select[data-test="product-sort-container"]').select_option(label="Price (low to high)")
-    page.locator('button[data-test="add-to-cart-sauce-labs-onesie"]').click()
-    print("Page 2 complete: Sorted products and added item to cart.")
-
     # PAGE 3: Cart & Checkout Page
     page.locator('a[data-test="shopping-cart-link"]').click()
     page.locator('button[data-test="checkout"]').click()
